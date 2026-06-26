@@ -1,0 +1,37 @@
+spring:
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/jiradb
+    username: postgres
+    password: sidd
+  output:
+    ansi:
+      enabled: ALWAYS
+  config:
+    import:
+      #- classpath:cors-config.yml
+      #- classpath:regions.yml
+      #- classpath:jira.yml
+      #- optional:configserver:http://localhost:8582
+  application:
+    name: TURNING
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.springframework.data: INFO
+    org.springframework.jdbc.datasource.init.ScriptUtils: DEBUG
+    your.package.name: DEBUG
+  pattern:
+    level: "%clr(%5p) %clr([%t])"
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8581/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    
+server:
+  port: 8582

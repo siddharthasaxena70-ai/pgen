@@ -1,0 +1,3 @@
+jira:
+  cloud:
+    permissions-endpoint: /rest/api/3/mypermissions
